@@ -1,0 +1,38 @@
+# Python API + frontend + PostgreSQL. The original docker-compose.yml is for the Go version.
+#   docker compose -f docker-compose.python.yml up --build
+name: python-clean-architecture
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: python_clean_architecture
+      POSTGRES_PASSWORD: python-first-api
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build: ./python
+    env_file: ./python/env.template
+    environment:
+      PYAPP_HOST: 0.0.0.0
+      PYAPP_POSTGRES_DB_HOST: db
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+volumes:
+  db-data:

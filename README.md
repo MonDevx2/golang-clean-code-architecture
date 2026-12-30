@@ -1,5 +1,7 @@
 ## Golang Clean Code Architecture Template
 
+> **Python version:** a FastAPI port lives in [`python/`](python/README.md), with a React frontend in `frontend/`.
+
 Go (Golang) Clean Architecture based on Reading Uncle Bob's Clean Architecture. This code using GoFiber, GORM and User registerm authentication feature.
 
 ## Installation
